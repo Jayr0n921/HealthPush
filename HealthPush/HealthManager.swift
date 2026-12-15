@@ -5,7 +5,7 @@ final class HealthManager: ObservableObject {
     let store = HKHealthStore()
 
     @Published var status: String = "还没开始"
-    @Published var endpoint: String = UserDefaults.standard.string(forKey: "endpoint") ?? ""
+    @Published var endpoint: String = UserDefaults.standard.string(forKey: "endpoint") ?? "https://ntfy.sh/dafeiyu-health-43599437"
     @Published var log: String = ""
 
     private let watch: [HKQuantityTypeIdentifier] = [
