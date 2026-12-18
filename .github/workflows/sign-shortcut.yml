@@ -1,0 +1,22 @@
+name: sign-shortcut
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sign:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sign shortcut
+        run: |
+          /usr/bin/shortcuts sign --mode anyone --input HealthPush.unsigned.shortcut --output HealthPush.shortcut
+          ls -la HealthPush.shortcut
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HealthPush-shortcut
+          path: HealthPush.shortcut
